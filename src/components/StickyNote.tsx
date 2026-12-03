@@ -44,6 +44,10 @@ export const StickyNote = memo(function StickyNote({
 
   const rect = draft ?? note;
 
+  const hasMove = (delta: Point): boolean => {
+    return Math.abs(delta.x) > 4 || Math.abs(delta.y) > 4;
+  };
+
   const startGesture = (kind: Gesture) => (e: ReactPointerEvent) => {
     if (e.button !== 0) return;
     e.preventDefault();
@@ -75,7 +79,7 @@ export const StickyNote = memo(function StickyNote({
         setOverTrash(false);
         onTrashHover(null);
         if (cancelled) return;
-        if (kind === "move" && ev && isOverTrash({ x: ev.clientX, y: ev.clientY })) {
+        if (kind === "move" && ev && isOverTrash({ x: ev.clientX, y: ev.clientY }) && hasMove(d)) {
           onRemove(note.id);
           return;
         }

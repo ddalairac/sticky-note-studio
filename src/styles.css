@@ -183,6 +183,7 @@ body {
   background: color-mix(in oklab, var(--note-bg) 45%, transparent);
   border: 2px dashed oklch(0.25 0.03 60 / 0.35);
   border-radius: 3px;
+  box-sizing: border-box;
 }
 .draft[data-valid] {
   border-color: var(--ink);
